@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HSC Economics MCQ Practice</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f4f8;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 30px;
+        }
+        .quiz-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .question-card {
+            background-color: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            padding: 20px;
+            margin-bottom: 25px;
+            transition: transform 0.2s;
+        }
+        .question-card:hover {
+            transform: translateY(-2px);
+        }
+        .question-text {
+            font-size: 1.15em;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .option {
+            background-color: #eef2f5;
+            border: 2px solid #eef2f5;
+            padding: 12px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s ease;
+        }
+        .option:hover {
+            background-color: #dfe6ed;
+            border-color: #cbd5e1;
+        }
+        .correct {
+            background-color: #d4edda !important;
+            border-color: #c3e6cb !important;
+            color: #155724;
+        }
+        .incorrect {
+            background-color: #f8d7da !important;
+            border-color: #f5c6cb !important;
+            color: #721c24;
+        }
+        .disabled {
+            pointer-events: none;
+        }
+        .feedback {
+            margin-top: 15px;
+            font-weight: bold;
+            font-size: 0.95em;
+            display: none;
+        }
+        .feedback.show {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>অর্থনীতি মডেল টেস্ট - এইচএসসি স্ট্যান্ডার্ড</h1>
+    <div class="quiz-container" id="quiz-container">
+        </div>
+
+    <script>
+        // 30 Standard & Slightly Hard Economics MCQs
+        const questions = [
+            { q: "১. 'সুযোগ ব্যয়' (Opportunity Cost) ধারণার প্রবক্তা কে?", options: ["অ্যাডাম স্মিথ", "ডেভিড রিকার্ডো", "গটফ্রাইড হাবারলার", "আলফ্রেড মার্শাল"], ans: 2 },
+            { q: "২. নিরপেক্ষ রেখা মূল বিন্দুর দিকে উত্তল (Convex) হওয়ার মূল কারণ কী?", options: ["ক্রমবর্ধমান প্রান্তিক পরিবর্তক হার", "ক্রমহ্রাসমান প্রান্তিক পরিবর্তক হার", "স্থির প্রান্তিক পরিবর্তক হার", "ক্রমহ্রাসমান প্রান্তিক উপযোগ"], ans: 1 },
+            { q: "৩. পরিপূরক দ্রব্যের (Complementary Goods) আড়াআড়ি স্থিতিস্থাপকতার মান কেমন হয়?", options: ["ধনাত্মক", "শূন্য", "ঋণাত্মক", "অসীম"], ans: 2 },
+            { q: "৪. গিফেন (Giffen) দ্রব্যের ক্ষেত্রে আয় প্রভাব (Income Effect) কেমন হয়?", options: ["ধনাত্মক", "শূন্য", "ঋণাত্মক", "অনির্ণেয়"], ans: 2 },
+            { q: "৫. অলিগোপলি (Oligopoly) বাজারের প্রধান বৈশিষ্ট্য কোনটি?", options: ["অসংখ্য ক্রেতা ও বিক্রেতা", "একজন মাত্র বিক্রেতা", "কতিপয় বিক্রেতা ও পারস্পরিক নির্ভরশীলতা", "পণ্য বিভেদকরণ"], ans: 2 },
+            { q: "৬. মোট আয় (TR) যখন সর্বোচ্চ হয়, তখন প্রান্তিক আয় (MR) কত হয়?", options: ["সর্বোচ্চ", "শূন্য", "ঋণাত্মক", "গড় আয়ের সমান"], ans: 1 },
+            { q: "৭. প্রান্তিক ভোগ প্রবণতা (MPC) এবং প্রান্তিক সঞ্চয় প্রবণতা (MPS) এর যোগফল কত?", options: ["০", "১", "অসীম", "১ এর চেয়ে বেশি"], ans: 1 },
+            { q: "৮. ফিশারের অর্থের পরিমাণ তত্ত্বের মূল সমীকরণ কোনটি?", options: ["M = kPY", "MV = PT", "P = M/T", "V = PT/M"], ans: 1 },
+            { q: "৯. 'মন্দ মুদ্রা ভালো মুদ্রাকে বাজার থেকে তাড়িয়ে দেয়'- এটি কার সূত্র?", options: ["অধ্যাপক কেইনস", "অধ্যাপক ফিশার", "স্যার টমাস গ্রেশাম", "কার্ল মার্ক্স"], ans: 2 },
+            { q: "১০. নিচের কোনটি প্রত্যক্ষ করের (Direct Tax) উদাহরণ?", options: ["মূল্য সংযোজন কর (VAT)", "আমদানি শুল্ক", "আয়কর", "প্রমোদ কর"], ans: 2 },
+            { q: "১১. নিরপেক্ষ রেখার ঢালকে অর্থনীতির ভাষায় কী বলা হয়?", options: ["প্রান্তিক কারিগরি পরিবর্তক হার (MRTS)", "প্রান্তিক পরিবর্তক হার (MRS)", "প্রান্তিক উপযোগ", "প্রান্তিক আয়"], ans: 1 },
+            { q: "১২. পূর্ণ স্থিতিস্থাপক চাহিদা রেখার আকৃতি কেমন হয়?", options: ["লম্ব অক্ষের সমান্তরাল", "ভূমি অক্ষের সমান্তরাল", "বাম থেকে ডান দিকে নিম্নগামী", "মূল বিন্দুগামী"], ans: 1 },
+            { q: "১৩. ফার্মের উৎপাদন বন্ধের বিন্দু (Shut-down point) কোনটি?", options: ["দাম = গড় ব্যয় (P=AC)", "দাম = প্রান্তিক ব্যয় (P=MC)", "দাম = গড় পরিবর্তনশীল ব্যয় (P=AVC)", "দাম = গড় স্থির ব্যয় (P=AFC)"], ans: 2 },
+            { q: "১৪. নিচের কোনটি হস্তান্তর পাওনা (Transfer payment)?", options: ["শিক্ষকের বেতন", "শ্রমিকের মজুরি", "বয়স্ক ভাতা", "ডাক্তারের ফি"], ans: 2 },
+            { q: "১৫. উন্নয়নশীল দেশের অর্থনৈতিক প্রবৃদ্ধির জন্য কোন ধরনের মুদ্রাস্ফীতি সহায়ক বলে ধরা হয়?", options: ["মৃদু বা হামাগুড়ি মুদ্রাস্ফীতি (Creeping)", "পদচারী মুদ্রাস্ফীতি (Walking)", "ধাবমান মুদ্রাস্ফীতি (Running)", "উল্লম্ফন মুদ্রাস্ফীতি (Galloping)"], ans: 0 },
+            { q: "১৬. কেন্দ্রীয় ব্যাংকের পরিমাণগত (Quantitative) ঋণ নিয়ন্ত্রণ পদ্ধতি কোনটি?", options: ["ব্যাংক হার নীতি", "ঋণের রেশনিং", "নৈতিক প্ররোচনা", "প্রত্যক্ষ ব্যবস্থা"], ans: 0 },
+            { q: "১৭. একচেটিয়া (Monopoly) বাজারে গড় আয় (AR) ও প্রান্তিক আয়ের (MR) মধ্যে সম্পর্ক কী?", options: ["AR = MR", "AR < MR", "AR > MR", "AR + MR = 0"], ans: 2 },
+            { q: "১৮. বিলাসবহুল দ্রব্যের আয় স্থিতিস্থাপকতা (Income Elasticity) কত হয়?", options: ["শূন্য", "এককের সমান", "এককের চেয়ে কম", "এককের চেয়ে বেশি (>1)"], ans: 3 },
+            { q: "১৯. মুদ্রাসংকোচন (Deflation) বলতে কী বোঝায়?", options: ["অর্থের সরবরাহ বৃদ্ধি", "ক্রমাগত দামস্তর হ্রাস", "ক্রমাগত দামস্তর বৃদ্ধি", "উৎপাদন হ্রাস"], ans: 1 },
+            { q: "২০. পি. এ. স্যামুয়েলসনের মতে অর্থনীতির প্রধান সমস্যা বা মৌলিক সমস্যা কয়টি?", options: ["২টি", "৩টি", "৪টি", "৫টি"], ans: 1 },
+            { q: "২১. ভেবলেন (Veblen) দ্রব্য নিচের কোন ধারণার সাথে সম্পর্কিত?", options: ["বিকল্প প্রভাব", "আয় প্রভাব", "জাঁকজমকপূর্ণ ভোগ বা প্রদর্শন প্রভাব", "প্রান্তিক প্রভাব"], ans: 2 },
+            { q: "২২. পূর্ণ প্রতিযোগিতামূলক বাজারে ফার্মের চাহিদা রেখা কেমন হয়?", options: ["পূর্ণ অস্থিতিস্থাপক", "পূর্ণ স্থিতিস্থাপক", "একক স্থিতিস্থাপক", "স্থিতিস্থাপক"], ans: 1 },
+            { q: "২৩. 'পরিবর্তনীয় উপাদানের অনুপাত বিধি' প্রধানত কোন ক্ষেত্রে সবচেয়ে বেশি কার্যকরী?", options: ["শিল্পক্ষেত্রে", "সেবাখাতে", "কৃষিক্ষেত্রে", "বাণিজ্যখাতে"], ans: 2 },
+            { q: "২৪. প্রকৃত মজুরি (Real wage) নির্ণয়ের সূত্র কোনটি?", options: ["W/P (আর্থিক মজুরি / দামস্তর)", "P/W", "W + P", "W * P"], ans: 0 },
+            { q: "২৫. অর্থনীতির দৃষ্টিকোণ থেকে নিচের কোনটি উৎপাদনের উপাদান নয়?", options: ["ভূমি", "শ্রম", "মূলধন", "অর্থ (Money)"], ans: 3 },
+            { q: "২৬. আধা-খাজনা (Quasi-rent) কখন উদ্ভব হয়?", options: ["দীর্ঘকালে", "স্বল্পকালে", "অতি দীর্ঘকালে", "সব সময়ই"], ans: 1 },
+            { q: "২৭. সংকীর্ণ অর্থের (M1) অন্তর্ভুক্ত কোনটি?", options: ["মেয়াদি আমানত", "জনগণের হাতের মুদ্রা + ডিমান্ড ডিপোজিট", "ডাকঘরের সঞ্চয়", "শেয়ার বাজারের বিনিয়োগ"], ans: 1 },
+            { q: "২৮. প্রগতিশীল কর (Progressive tax) ব্যবস্থায় কী ঘটে?", options: ["আয় বাড়লে করের হার কমে", "আয় বাড়লে করের হার বাড়ে", "করের হার স্থির থাকে", "আয় ও করের সম্পর্ক নেই"], ans: 1 },
+            { q: "২৯. গুণক (Multiplier) নির্ণয়ের সূত্র কোনটি?", options: ["1 / MPC", "1 / MPS", "1 / (1 + MPC)", "MPC / MPS"], ans: 1 },
+            { q: "৩০. রিকার্ডোর খাজনা তত্ত্বে জমির কোন বৈশিষ্ট্যকে মূল ধরা হয়েছে?", options: ["উর্বরতার পার্থক্য", "অবস্থানগত পার্থক্য", "আদি ও অবিনশ্বর ক্ষমতা", "যোগানের সীমাবদ্ধতা"], ans: 2 }
+        ];
+
+        const container = document.getElementById('quiz-container');
+
+        questions.forEach((item, index) => {
+            // Create question card
+            const card = document.createElement('div');
+            card.className = 'question-card';
+
+            // Create question text
+            const questionTitle = document.createElement('div');
+            questionTitle.className = 'question-text';
+            questionTitle.textContent = item.q;
+            card.appendChild(questionTitle);
+
+            // Create options container
+            const optionsContainer = document.createElement('div');
+            optionsContainer.className = 'options';
+
+            // Create feedback text
+            const feedbackText = document.createElement('div');
+            feedbackText.className = 'feedback';
+
+            // Create options
+            item.options.forEach((optText, optIndex) => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'option';
+                optionDiv.textContent = optText;
+
+                optionDiv.addEventListener('click', function() {
+                    // Prevent clicking again
+                    if (optionsContainer.classList.contains('disabled')) return;
+                    
+                    optionsContainer.classList.add('disabled');
+                    
+                    const allOptions = optionsContainer.children;
+                    
+                    if (optIndex === item.ans) {
+                        this.classList.add('correct');
+                        feedbackText.textContent = "✓ সঠিক উত্তর!";
+                        feedbackText.style.color = "#155724";
+                    } else {
+                        this.classList.add('incorrect');
+                        // Show correct answer
+                        allOptions[item.ans].classList.add('correct');
+                        feedbackText.textContent = "✗ ভুল উত্তর! সঠিক উত্তর: " + item.options[item.ans];
+                        feedbackText.style.color = "#721c24";
+                    }
+                    feedbackText.classList.add('show');
+                });
+
+                optionsContainer.appendChild(optionDiv);
+            });
+
+            card.appendChild(optionsContainer);
+            card.appendChild(feedbackText);
+            container.appendChild(card);
+        });
+    </script>
+</body>
+</html>
